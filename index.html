@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskMaster PRD</title>
+<style>
+  :root { --bg:#0b0f19; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --accent:#3b82f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji','Segoe UI Emoji'; background:var(--bg); color:var(--text); }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  .card { background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius: 1rem; padding: 2rem; }
+  h1 { font-size: 2rem; margin:0 0 0.25rem; }
+  h2 { margin-top:2rem; }
+  h3 { margin-top:1rem; }
+  code, pre { background:#0a0f1a; border:1px solid rgba(255,255,255,.08); padding:.25rem .5rem; border-radius:.5rem; }
+  table { width:100%; border-collapse: collapse; margin: 1rem 0; }
+  th, td { border:1px solid rgba(255,255,255,.1); padding:.6rem; vertical-align: top; }
+  th { background: rgba(59,130,246,.15); }
+  .muted { color:var(--muted); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .footer { margin-top:2rem; color:var(--muted); font-size:.9rem; }
+  hr { border:0; border-top:1px solid rgba(255,255,255,.08); margin:1.5rem 0; }
+  ul { margin: .5rem 0 .5rem 1.25rem; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>🧩 Product Requirements Document (PRD)</h1>
+      <div class="muted">TaskMaster — GUI Task Management Application · Version 1.0 · October 2025</div>
+      <hr>
+      <h2>1) Overview</h2>
+      <h3>1.1 Purpose</h3>
+      <p>A GUI-based task manager that lets users create <b>Task Lists</b>, group <b>Tasks under Topics</b>, and manage <b>priority, due dates, and completion</b>.</p>
+      <h3>1.2 Goals</h3>
+      <ul>
+        <li>Visual hierarchy: <b>Lists → Topics → Tasks</b></li>
+        <li>Fast CRUD on lists, topics, and tasks</li>
+        <li>Prioritization and deadline tracking</li>
+        <li>Clean, accessible interface</li>
+      </ul>
+      <h3>1.3 Out-of-Scope (v1)</h3>
+      <ul>
+        <li>Collaboration / multi-user</li>
+        <li>External calendar integrations</li>
+        <li>Push notifications / reminders</li>
+      </ul>
+
+      <h2>2) Core Capabilities (v1)</h2>
+      <table>
+        <thead><tr><th>#</th><th>Capability</th><th>Detail</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Create/Modify/Delete <b>Task Lists</b></td><td>Name, rename, and delete lists</td><td>Must-Have</td></tr>
+          <tr><td>2</td><td><b>Topics</b> within a Task List</td><td>Create, name, rename, delete topics</td><td>Must-Have</td></tr>
+          <tr><td>3</td><td><b>Tasks</b> under a Topic</td><td>Add, edit, delete tasks</td><td>Must-Have</td></tr>
+          <tr><td>4</td><td><b>Priority</b> at task level</td><td>Low / Medium / High</td><td>Must-Have</td></tr>
+          <tr><td>5</td><td><b>Due Date</b> at task level</td><td>Date picker; ISO date storage</td><td>Must-Have</td></tr>
+          <tr><td>6</td><td><b>Mark as Done</b></td><td>Toggle completion</td><td>Must-Have</td></tr>
+          <tr><td>7</td><td><b>Delete Done</b></td><td>Remove completed tasks (single/bulk)</td><td>Should-Have</td></tr>
+        </tbody>
+      </table>
+
+      <h2>3) Functional Requirements</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Requirement</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>FR1</td><td>Task List CRUD</td><td>Create, rename, delete lists with confirmation on delete</td></tr>
+          <tr><td>FR2</td><td>Topic CRUD</td><td>Create, rename, delete topics; deleting a topic removes its tasks</td></tr>
+          <tr><td>FR3</td><td>Task CRUD</td><td>Create, edit (title, notes), delete tasks</td></tr>
+          <tr><td>FR4</td><td>Task Priority</td><td>Low / Medium / High with visual indicators</td></tr>
+          <tr><td>FR5</td><td>Task Due Date</td><td>Store and display due date; sort by date (optional)</td></tr>
+          <tr><td>FR6</td><td>Task Status</td><td>Mark task done/undone with checkbox/toggle</td></tr>
+          <tr><td>FR7</td><td>Delete Completed</td><td>Delete individual done tasks or “Delete All Done”</td></tr>
+          <tr><td>FR8</td><td>Persistence</td><td>LocalStorage (MVP) or DB (future)</td></tr>
+          <tr><td>FR9</td><td>UI Layout</td><td>Left: Lists; Center: Topics; Right: Tasks</td></tr>
+          <tr><td>FR10</td><td>Accessibility</td><td>Keyboard navigation; color contrast AA</td></tr>
+        </tbody>
+      </table>
+
+      <h2>4) UX & UI</h2>
+      <h3>4.1 Layout</h3>
+      <ul>
+        <li><b>Left Sidebar:</b> Task Lists (create/rename/delete)</li>
+        <li><b>Main Panel:</b> Topics of selected list (create/rename/delete)</li>
+        <li><b>Right Panel:</b> Tasks of selected topic (add/edit/delete, mark done)</li>
+      </ul>
+      <h3>4.2 Task Card</h3>
+      <ul>
+        <li>Title, Priority badge (🟥 High / 🟧 Medium / 🟩 Low)</li>
+        <li>Due date (🗓 YYYY-MM-DD)</li>
+        <li>Checkbox for done/undone</li>
+        <li>Kebab menu: <b>Edit</b>, <b>Delete</b></li>
+      </ul>
+      <h3>4.3 Interactions</h3>
+      <ul>
+        <li>Inline rename for lists/topics</li>
+        <li>Modal or prompt for add/edit</li>
+        <li>Confirmations for destructive actions</li>
+        <li>Filter/sort (optional): by <b>Priority</b>, <b>Due Date</b></li>
+      </ul>
+
+      <h2>5) Non-Functional Requirements</h2>
+      <table>
+        <thead><tr><th>Category</th><th>Requirement</th></tr></thead>
+        <tbody>
+          <tr><td>Performance</td><td>Common UI actions &lt; 500ms; initial load &lt; 2s</td></tr>
+          <tr><td>Reliability</td><td>No data loss on refresh; graceful error handling</td></tr>
+          <tr><td>Scalability</td><td>Target: 100 lists / 500 topics / 10k tasks</td></tr>
+          <tr><td>Security</td><td>Local-only (v1); no PII beyond task text</td></tr>
+          <tr><td>Accessibility</td><td>Keyboard-first flows; color-friendly badges</td></tr>
+          <tr><td>Compatibility</td><td>Modern browsers; responsive layout</td></tr>
+        </tbody>
+      </table>
+
+      <h2>6) Analytics (Optional v1)</h2>
+      <ul>
+        <li># Lists/Topics/Tasks created</li>
+        <li>% Tasks completed</li>
+        <li>Time-to-complete (creation → done)</li>
+      </ul>
+
+      <h2>7) Success Metrics</h2>
+      <ul>
+        <li>Task creation time &lt; 5s</li>
+        <li>7-day retention &gt; 60%</li>
+        <li>Users completing ≥1 task/week &gt; 70%</li>
+        <li>UI satisfaction &gt; 8/10</li>
+      </ul>
+
+      <h2>8) Risks & Mitigations</h2>
+      <ul>
+        <li><b>Over-complex UI:</b> keep v1 minimal; postpone drag-and-drop</li>
+        <li><b>Data loss (LocalStorage limits):</b> export/import JSON; plan DB in v2</li>
+        <li><b>Color-only priority cues:</b> include text labels + icons</li>
+      </ul>
+
+      <h2>9) Roadmap</h2>
+      <ul>
+        <li><b>v1 (Now):</b> Lists/Topics/Tasks CRUD, Priority, Due Date, Done, Delete Done</li>
+        <li><b>v1.1:</b> Filters/sort; bulk actions; export/import JSON</li>
+        <li><b>v2:</b> Auth, cloud DB (Supabase), reminders, Kanban/Calendar view, collaboration</li>
+      </ul>
+
+      <h2>10) Deployment on Vercel</h2>
+      <ul>
+        <li>Upload this <code>index.html</code> at the repo root and deploy on Vercel.</li>
+        <li>Alternatively, include the Markdown file in a Next.js/static site and render it.</li>
+      </ul>
+
+      <div class="footer">© 2025 TaskMaster — Built for Better Focus.</div>
+    </div>
+  </div>
+</body>
+</html>
